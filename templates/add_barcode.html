@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Obat - MediMatrix</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #183b56;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            color: white;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 10px 18px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 7px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 27px;
+            color: #183b56;
+            margin-bottom: 9px;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(30, 60, 90, 0.07);
+            border: 1px solid #e8edf3;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d7e0e9;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: #248fbd;
+            box-shadow: 0 0 0 3px rgba(36,143,189,0.1);
+        }
+
+        .upload-box {
+            border: 2px dashed #b9cbd9;
+            border-radius: 10px;
+            padding: 28px 20px;
+            text-align: center;
+            background: #f8fbfe;
+            transition: 0.2s;
+        }
+
+        .upload-box:hover {
+            border-color: #248fbd;
+            background: #f1f8fc;
+        }
+
+        .upload-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .upload-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 7px;
+        }
+
+        .upload-subtitle {
+            font-size: 12px;
+            color: #8998a8;
+            margin-bottom: 17px;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            max-width: 330px;
+            margin: 0 auto;
+            font-size: 13px;
+            color: #526477;
+            cursor: pointer;
+        }
+
+        .file-input::file-selector-button {
+            background: #248fbd;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .file-input::file-selector-button:hover {
+            background: #197da9;
+        }
+
+        .preview {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: #f8fbfe;
+            border: 1px solid #dce8f0;
+            border-radius: 10px;
+        }
+
+        .preview-heading {
+            font-size: 14px;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 14px;
+        }
+
+        .preview-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .preview img {
+            width: 170px;
+            height: 150px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid #e0e7ee;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .preview-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .preview-info p {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+
+        .remove-button {
+            border: none;
+            background: #fff0f0;
+            color: #d9534f;
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .remove-button:hover {
+            background: #ffe0e0;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #8795a5;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 21px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-cancel {
+            background: #edf1f5;
+            color: #526477;
+        }
+
+        .btn-cancel:hover {
+            background: #dfe6ed;
+        }
+
+        .btn-submit {
+            background: #248fbd;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #197da9;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+
+            .button-group .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MediMatrix</div>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="page-title">
+            <h1>Tambah Obat</h1>
+            <p>Tambahkan data obat dan gambar Data Matrix asli sebagai referensi pengujian.</p>
+        </div>
+
+        <div class="form-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="nama_obat">Nama Obat</label>
+                    <input
+                        type="text"
+                        id="nama_obat"
+                        name="nama_obat"
+                        placeholder="Masukkan nama obat"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Gambar Data Matrix Referensi</label>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">🖼️</div>
+
+                        <div class="upload-title">
+                            Pilih gambar Data Matrix
+                        </div>
+
+                        <div class="upload-subtitle">
+                            Format gambar PNG, JPG, atau JPEG
+                        </div>
+
+                        <input
+                            type="file"
+                            id="gambar"
+                            name="gambar_asli"
+                            class="file-input"
+                            accept="image/*"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="preview" id="preview">
+
+                        <div class="preview-heading">
+                            Preview Gambar
+                        </div>
+
+                        <div class="preview-content">
+
+                            <img
+                                id="gambarPreview"
+                                src=""
+                                alt="Preview Data Matrix"
+                            >
+
+                            <div class="preview-info">
+                                <p id="namaFilePreview"></p>
+
+                                <button
+                                    type="button"
+                                    class="remove-button"
+                                    id="hapusPreview"
+                                >
+                                    Hapus Gambar
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <p class="note">
+                        Gambar yang diunggah akan dianalisis secara otomatis
+                        dan digunakan sebagai data referensi dalam pengujian.
+                    </p>
+
+                </div>
+
+                <div class="button-group">
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-cancel">
+                        Batal
+                    </a>
+
+                    <button type="submit" class="btn btn-submit">
+                        Simpan Data Obat
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const input = document.getElementById("gambar");
+            const preview = document.getElementById("preview");
+            const image = document.getElementById("gambarPreview");
+            const name = document.getElementById("namaFilePreview");
+            const removeButton = document.getElementById("hapusPreview");
+
+            let imageUrl = null;
+
+            input.addEventListener("change", function () {
+
+                const file = this.files[0];
+
+                if (!file) {
+                    preview.style.display = "none";
+                    return;
+                }
+
+                if (!file.type.startsWith("image/")) {
+                    alert("File harus berupa gambar.");
+                    input.value = "";
+                    preview.style.display = "none";
+                    return;
+                }
+
+                if (imageUrl) {
+                    URL.revokeObjectURL(imageUrl);
+                }
+
+                imageUrl = URL.createObjectURL(file);
+
+                image.onload = function () {
+                    preview.style.display = "block";
+                };
+
+                image.onerror = function () {
+                    alert("Gambar gagal ditampilkan. Silakan pilih gambar lain.");
+                    preview.style.display = "none";
+                };
+
+                image.src = imageUrl;
+                name.textContent = file.name;
+            });
+
+            removeButton.addEventListener("click", function () {
+
+                input.value = "";
+                image.removeAttribute("src");
+                name.textContent = "";
+                preview.style.display = "none";
+
+                if (imageUrl) {
+                    URL.revokeObjectURL(imageUrl);
+                    imageUrl = null;
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

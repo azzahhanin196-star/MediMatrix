@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MediMatrix</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f7f9;
+            color: #102f3d;
+        }
+
+        /* HEADER */
+        .navbar {
+            height: 68px;
+            background: #0d2f3d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 55px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo span {
+            color: #35c99a;
+        }
+
+        .logout {
+            color: #dcebef;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 17px;
+            border: 1px solid #42606b;
+            border-radius: 7px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #183f4d;
+            color: white;
+        }
+
+        /* MAIN */
+        .main {
+            max-width: 1180px;
+            margin: auto;
+            padding: 40px 35px 60px;
+        }
+
+        .heading {
+            margin-bottom: 24px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #102f3d;
+        }
+
+        .heading-line {
+            width: 45px;
+            height: 4px;
+            border-radius: 10px;
+            background: #24b889;
+            margin-top: 10px;
+        }
+
+        /* FEATURE */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature {
+            min-height: 265px;
+            border-radius: 16px;
+            padding: 26px 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+        }
+
+        .reference {
+            background: #0d6472;
+            box-shadow: 0 10px 23px rgba(13, 100, 114, 0.20);
+        }
+
+        .testing {
+            background: #176da1;
+            box-shadow: 0 10px 23px rgba(23, 109, 161, 0.20);
+        }
+
+        .top {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: white;
+        }
+
+        .feature-content {
+            margin-top: 25px;
+        }
+
+        .feature-content h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(255,255,255,0.82);
+            max-width: 400px;
+        }
+
+        .action {
+            margin-top: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .action-text {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* DATA OBAT */
+        .drug-section {
+            margin-top: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: #102f3d;
+        }
+
+        .section-header span {
+            font-size: 13px;
+            color: #68808a;
+        }
+
+        .drug-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .drug-card {
+            background: white;
+            border: 1px solid #dbe6e9;
+            border-radius: 11px;
+            min-height: 72px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.2s;
+        }
+
+        .drug-card:hover {
+            border-color: #9bcfc0;
+            box-shadow: 0 5px 15px rgba(30, 70, 80, 0.07);
+        }
+
+        .drug-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .drug-image {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: #e8f4f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #d4e7e3;
+        }
+
+        .drug-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .drug-placeholder {
+            font-size: 11px;
+            color: #159a72;
+            font-weight: 700;
+        }
+
+        .drug-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #173642;
+        }
+
+        .drug-status {
+            font-size: 12px;
+            color: #159a72;
+            margin-top: 3px;
+        }
+
+        .drug-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 11px;
+            border-radius: 6px;
+        }
+
+        .edit-btn {
+            color: #176da1;
+            background: #e8f2f7;
+        }
+
+        .delete-btn {
+            color: #c44b4b;
+            background: #faeeee;
+        }
+
+        .empty {
+            background: white;
+            border: 1px dashed #c8d9de;
+            border-radius: 11px;
+            padding: 30px;
+            text-align: center;
+            color: #71858d;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .main {
+                padding: 32px 20px 50px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                min-height: 250px;
+            }
+
+            .drug-card {
+                align-items: flex-start;
+            }
+
+            .drug-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            Medi<span>Matrix</span>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </header>
+
+
+    <main class="main">
+
+        <div class="heading">
+            <h1>Dashboard</h1>
+            <div class="heading-line"></div>
+        </div>
+
+
+        <!-- DUA FITUR -->
+        <div class="feature-grid">
+
+            <!-- DATA REFERENSI -->
+            <a href="{{ url_for('add_barcode') }}" class="feature reference">
+
+                <div class="top">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                            <path d="M8 8h3v3H8z"></path>
+                            <path d="M13 8h3"></path>
+                            <path d="M13 11h3"></path>
+                            <path d="M8 14h3v3H8z"></path>
+                            <path d="M13 15h3v2h-3z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="feature-content">
+
+                    <h2>Data Referensi</h2>
+
+                    <p>
+                        Kelola data obat dan gambar Data Matrix asli
+                        sebagai acuan untuk proses pengujian.
+                    </p>
+
+                    <div class="action">
+                        <span class="action-text">Kelola Data</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- UJI KETAHANAN -->
+            <a href="{{ url_for('test') }}" class="feature testing">
+
+                <div class="top">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                            <path d="M5 4h14"></path>
+                            <path d="M7 4v5l4 4v7"></path>
+                            <path d="M17 4v5l-4 4v7"></path>
+                            <path d="M9 20h6"></path>
+                            <path d="M15 9h4"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="feature-content">
+
+                    <h2>Uji Ketahanan</h2>
+
+                    <p>
+                        Uji ketahanan Data Matrix terhadap berbagai
+                        kondisi kerusakan atau perubahan gambar.
+                    </p>
+
+                    <div class="action">
+                        <span class="action-text">Mulai Pengujian</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- DATA OBAT -->
+        <section class="drug-section">
+
+            <div class="section-header">
+
+                <h2>Data Obat</h2>
+
+                <span>
+                    {{ data_obat|length }} data tersimpan
+                </span>
+
+            </div>
+
+
+            <div class="drug-list">
+
+                {% if data_obat %}
+
+                    {% for obat in data_obat %}
+
+                    <div class="drug-card">
+
+                        <div class="drug-left">
+
+                            <div class="drug-image">
+
+                                {% if obat['gambar_asli'] %}
+
+                                    <img
+                                        src="{{ url_for('uploaded_file', filename=obat['gambar_asli']) }}"
+                                        alt="{{ obat['nama_obat'] }}"
+                                    >
+
+                                {% else %}
+
+                                    <span class="drug-placeholder">
+                                        DM
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <div class="drug-name">
+                                    {{ obat['nama_obat'] }}
+                                </div>
+
+                                <div class="drug-status">
+                                    Matriks referensi tersedia
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="drug-actions">
+
+                            <a
+                                href="{{ url_for('edit_barcode', barcode_id=obat['id']) }}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{{ url_for('delete_barcode', barcode_id=obat['id']) }}"
+                                class="delete-btn"
+                                onclick="return confirm('Hapus data obat ini?')"
+                            >
+                                Hapus
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        Belum ada data obat yang tersimpan.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+```

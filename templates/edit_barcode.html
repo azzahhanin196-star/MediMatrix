@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Data Obat - MediMatrix</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fa;
+            color: #243746;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .header {
+            height: 72px;
+            background: #183b56;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #42ad7b;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 850px;
+            margin: 38px auto;
+            padding: 0 22px;
+        }
+
+        .page-title {
+            margin-bottom: 7px;
+            font-size: 27px;
+            color: #183b56;
+        }
+
+        .page-description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            border: 1px solid #e5ebf0;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(24,59,86,0.045);
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: #183b56;
+            margin-bottom: 23px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 9px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5dee6;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            color: #243746;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #248fbd;
+            box-shadow: 0 0 0 3px rgba(36,143,189,0.10);
+        }
+
+        /* CURRENT IMAGE */
+
+        .image-preview {
+            background: #f7fafc;
+            border: 1px solid #e3eaf0;
+            border-radius: 9px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .current-image {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid #e1e7ec;
+            border-radius: 7px;
+            padding: 8px;
+        }
+
+        .image-info {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .image-info strong {
+            display: block;
+            color: #34495e;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        /* FILE INPUT */
+
+        input[type="file"] {
+            width: 100%;
+            padding: 11px;
+            border: 1px dashed #b9cbd8;
+            border-radius: 7px;
+            background: #f8fbfd;
+            font-size: 13px;
+            color: #536777;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #e8f3f8;
+            color: #248fbd;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-right: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hint {
+            color: #8795a1;
+            font-size: 12px;
+            margin-top: 9px;
+            line-height: 1.5;
+        }
+
+        /* BUTTON */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-save {
+            flex: 1;
+            background: #248fbd;
+            color: white;
+            border: none;
+        }
+
+        .btn-save:hover {
+            background: #197da9;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #536777;
+            border: 1px solid #d5dee6;
+        }
+
+        .btn-cancel:hover {
+            background: #f4f7fa;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 0 20px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .image-preview {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            Medi<span>Matrix</span>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1 class="page-title">Edit Data Obat</h1>
+
+        <p class="page-description">
+            Perbarui informasi obat dan gambar Data Matrix referensi.
+        </p>
+
+        <div class="card">
+
+            <h2 class="section-title">Informasi Data Obat</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label for="nama_obat">Nama Obat</label>
+
+                    <input
+                        type="text"
+                        id="nama_obat"
+                        name="nama_obat"
+                        value="{{ obat['nama_obat'] }}"
+                        placeholder="Masukkan nama obat"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Data Matrix Saat Ini</label>
+
+                    <div class="image-preview">
+
+                        <img
+                            src="{{ url_for('uploaded_file', filename=obat['gambar_asli']) }}"
+                            class="current-image"
+                            alt="Data Matrix referensi"
+                        >
+
+                        <div class="image-info">
+                            <strong>Gambar Referensi</strong>
+
+                            Gambar ini digunakan sebagai acuan
+                            dalam proses pengujian ketahanan Data Matrix.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="gambar_asli">
+                        Ganti Gambar Data Matrix
+                    </label>
+
+                    <input
+                        type="file"
+                        id="gambar_asli"
+                        name="gambar_asli"
+                        accept="image/*"
+                    >
+
+                    <p class="hint">
+                        Unggah gambar baru jika ingin mengganti referensi.
+                        Kosongkan bagian ini jika hanya ingin mengubah nama obat.
+                    </p>
+
+                </div>
+
+                <div class="actions">
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn btn-cancel"
+                    >
+                        Batal
+                    </a>
+
+                    <button type="submit" class="btn btn-save">
+                        Simpan Perubahan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
